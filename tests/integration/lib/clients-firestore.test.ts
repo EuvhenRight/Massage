@@ -146,7 +146,9 @@ describe.skipIf(!emulatorAvailable())('clients-firestore (emulator)', () => {
 		})
 
 		it('advances lastVisitAt only when the new booking is later than the stored one', async () => {
-			const futureBooking = new Date('2026-12-01T10:00:00Z')
+			// Relative to now: a hard-coded date silently turns into the past and
+			// stops being "later than the stored one" (createClientByAdmin stamps now).
+			const futureBooking = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
 			await upsertClientFromBooking({
 				phone: phoneE164,
 				fullName: 'Andrea',
