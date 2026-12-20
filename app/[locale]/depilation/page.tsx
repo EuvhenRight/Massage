@@ -833,7 +833,7 @@ export default function DepilationPage() {
 								>
 									<div className='relative aspect-[3/4] overflow-hidden'>
 										<Image
-											src='/images/massage/serhiy-volyk.png'
+											src='/images/massage/serhiy-volyk-portrait.jpg'
 											alt={t('team.serhiy.name')}
 											fill
 											className='object-cover group-hover:scale-105 transition-transform duration-700'

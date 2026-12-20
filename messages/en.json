@@ -150,7 +150,7 @@
     "mostPopular": "Most Popular",
     "select": "Select",
     "selectMembership": "Select {tier} membership",
-    "hero": "With attention and care. With the warmth of hands. For your lightness, weightlessness, strength and energy.",
+    "hero": "With attention and care\nThe warmth of hands\nFor your lightness, weightlessness, strength and energy",
     "heroBadge": "V2Studio — Premium Massage, Bratislava",
     "heroSeoHeading": "Therapeutic, sports and relaxation massage in Bratislava — V2studio, Krížna 36",
     "heroBookButton": "Book",
@@ -418,11 +418,11 @@
       },
       "prepare": {
         "q": "How should I prepare?",
-        "a": "Arrive 10 minutes early. Avoid heavy meals 2 hours before. Wear comfortable clothing — for Thai massage, loose-fitting clothes are provided. Shower before the session if possible."
+        "a": "Arrive 10 minutes early. Avoid heavy meals 2 hours before."
       },
       "pressure": {
         "q": "Can I choose the pressure level?",
-        "a": "Absolutely. Your therapist will check in during the session and adjust pressure to your preference. Communication is key to the best experience."
+        "a": "Of course. The specialist checks in with you during the session and adjusts the pressure to your preferences."
       },
       "frequency": {
         "q": "How often should I get a massage?",
@@ -434,15 +434,15 @@
       },
       "aftercare": {
         "q": "What should I do after a massage?",
-        "a": "Drink plenty of water, avoid intense exercise for 24 hours, and take a warm (not hot) bath if desired. Some mild soreness is normal after deep tissue work."
+        "a": "Drink plenty of water and avoid intense exercise for 8–10 hours. Mild soreness after deep muscle work is normal."
       },
       "booking": {
         "q": "How do I book and can I cancel?",
         "a": "Book online through this website. You'll receive instant confirmation by email. Cancellations or changes should be made at least 24 hours in advance."
       },
-      "couples": {
-        "q": "How does the couples massage work?",
-        "a": "You and your partner are in the same room on adjacent tables, each with your own therapist. You can choose different techniques if preferred."
+      "payment": {
+        "q": "How can I pay?",
+        "a": "You can pay in cash, by QR code or by bank transfer. We can also send you an online payment link."
       }
     },
     "contact": {

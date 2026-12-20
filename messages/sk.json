@@ -150,7 +150,7 @@
     "mostPopular": "Najobľúbenejšie",
     "select": "Vybrať",
     "selectMembership": "Vybrať členstvo {tier}",
-    "hero": "S pozornosťou a starostlivosťou. S teplom rúk. Pre vašu ľahkosť, beztiaž, silu a energiu.",
+    "hero": "S pozornosťou a starostlivosťou\nTeplom rúk\nPre vašu ľahkosť, beztiaž, silu a energiu",
     "heroBadge": "V2Studio — Prémiová Masáž, Bratislava",
     "heroSeoHeading": "Terapeutická, športová a relaxačná masáž v Bratislave — V2studio, Krížna 36",
     "heroBookButton": "Rezervovať",
@@ -418,11 +418,11 @@
       },
       "prepare": {
         "q": "Ako sa mám pripraviť?",
-        "a": "Príďte 10 minút skôr. Vyhnite sa ťažkým jedlám 2 hodiny pred. Na thajskú masáž poskytneme voľný odev."
+        "a": "Príďte 10 minút skôr. Vyhnite sa ťažkým jedlám 2 hodiny pred masážou."
       },
       "pressure": {
         "q": "Môžem si vybrať úroveň tlaku?",
-        "a": "Samozrejme. Váš terapeut sa počas sedenia pýta a prispôsobuje tlak vašim preferenciám."
+        "a": "Samozrejme. Špecialista sa počas sedenia pýta a prispôsobuje tlak vašim preferenciám."
       },
       "frequency": {
         "q": "Ako často by som mal chodiť na masáž?",
@@ -434,15 +434,15 @@
       },
       "aftercare": {
         "q": "Čo robiť po masáži?",
-        "a": "Pite veľa vody, vyhnite sa intenzívnemu cvičeniu 24 hodín. Mierne bolesť po hlbokom tkanive je normálna."
+        "a": "Pite veľa vody, vyhnite sa intenzívnemu cvičeniu 8–10 hodín. Mierna bolestivosť po hĺbkovej práci so svalmi je normálna."
       },
       "booking": {
         "q": "Ako si rezervujem a môžem zrušiť?",
         "a": "Rezervujte online cez túto stránku. Dostanete okamžité potvrdenie. Zmenu nahláste minimálne 24 hodín vopred."
       },
-      "couples": {
-        "q": "Ako funguje párová masáž?",
-        "a": "Vy a váš partner ste v jednej miestnosti na susedných stoloch, každý s vlastným terapeutom."
+      "payment": {
+        "q": "Ako môžem zaplatiť?",
+        "a": "Zaplatiť môžete v hotovosti, cez QR kód alebo bankovým prevodom. Môžeme vám poslať aj online odkaz na platbu."
       }
     },
     "contact": {

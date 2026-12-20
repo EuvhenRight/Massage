@@ -146,7 +146,7 @@ const FAQ_ITEMS = [
 	'medical',
 	'aftercare',
 	'booking',
-	'couples',
+	'payment',
 ] as const
 
 export default function MassagePage() {
@@ -301,7 +301,7 @@ export default function MassagePage() {
 							srOnlyHeadingId='massage-hero'
 						/>
 
-						<p className='-mt-1 text-gold-glow/90 text-sm tracking-wider uppercase'>
+						<p className='-mt-1 text-gold-glow/90 text-sm tracking-wider uppercase whitespace-pre-line leading-relaxed'>
 							{t('hero')}
 						</p>
 
@@ -363,7 +363,7 @@ export default function MassagePage() {
 							className='relative aspect-[3/4] max-w-md w-full mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-white/10'
 						>
 							<Image
-								src='/images/massage/serhiy-volyk.png'
+								src='/images/massage/serhiy-volyk-portrait.jpg'
 								alt={t('team.therapist1.name')}
 								fill
 								className='object-cover'
@@ -425,8 +425,8 @@ export default function MassagePage() {
 							className='relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 order-2 lg:order-1'
 						>
 							<Image
-								src='https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=800&q=80'
-								alt=''
+								src='/images/massage/certificates.jpg'
+								alt={t('achievementsTitle')}
 								fill
 								className='object-cover'
 								sizes='(max-width: 1024px) 100vw, 50vw'
@@ -623,7 +623,7 @@ export default function MassagePage() {
 							>
 								<div className='relative aspect-[3/4] overflow-hidden'>
 									<Image
-										src='/images/massage/serhiy-volyk.png'
+										src='/images/massage/serhiy-volyk-portrait.jpg'
 										alt={t('team.therapist1.name')}
 										fill
 										className='object-cover group-hover:scale-105 transition-transform duration-700'
