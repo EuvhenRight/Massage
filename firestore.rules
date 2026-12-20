@@ -44,8 +44,9 @@ service cloud.firestore {
       allow read, write: if true;
     }
 
-    // Studio video: single doc `studioVideo/current` powers the "Our Studio"
-    // section. Public read for the marketing page, write from the admin manager.
+    // Studio videos: `studioVideo/current` (depilation) and `studioVideo/massage`
+    // power the "Our Studio" cards. Public read for the marketing pages, write
+    // from the admin manager.
     match /studioVideo/{document} {
       allow read, write: if true;
     }

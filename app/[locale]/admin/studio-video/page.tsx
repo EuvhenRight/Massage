@@ -1,15 +1,20 @@
 'use client'
 
 import AdminStudioVideoManager from '@/components/AdminStudioVideoManager'
+import { STUDIO_VIDEO_KEYS, type StudioVideoKey } from '@/lib/studio-video-firestore'
+import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
+import { useState } from 'react'
 
 export default function AdminStudioVideoPage() {
 	const params = useParams()
 	const locale = (params?.locale as string) ?? 'sk'
 	const t = useTranslations('admin')
+	const tCommon = useTranslations('common')
+	const [videoKey, setVideoKey] = useState<StudioVideoKey>('depilation')
 
 	return (
 		<main className='min-h-screen bg-nearBlack text-icyWhite'>
@@ -37,7 +42,30 @@ export default function AdminStudioVideoPage() {
 						{t('studioVideoSubtitle')}
 					</p>
 				</div>
-				<AdminStudioVideoManager />
+				<div
+					role='tablist'
+					aria-label={t('studioVideoTitle')}
+					className='mb-6 inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1'
+				>
+					{STUDIO_VIDEO_KEYS.map((key) => (
+						<button
+							key={key}
+							type='button'
+							role='tab'
+							aria-selected={videoKey === key}
+							onClick={() => setVideoKey(key)}
+							className={cn(
+								'rounded-full px-4 py-1.5 text-sm transition-colors',
+								videoKey === key
+									? 'bg-gold-soft text-nearBlack'
+									: 'text-icyWhite/70 hover:text-icyWhite'
+							)}
+						>
+							{tCommon(key)}
+						</button>
+					))}
+				</div>
+				<AdminStudioVideoManager key={videoKey} videoKey={videoKey} />
 			</section>
 		</main>
 	)

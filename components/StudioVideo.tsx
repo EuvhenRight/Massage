@@ -7,6 +7,7 @@ import {
 	getDefaultStudioVideo,
 	subscribeToStudioVideo,
 	type StudioVideoDoc,
+	type StudioVideoKey,
 } from '@/lib/studio-video-firestore'
 import {
 	Loader2,
@@ -22,6 +23,8 @@ import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 type Props = {
+	/** Which page's video to show (each has its own Firestore doc + default file). */
+	videoKey?: StudioVideoKey
 	/**
 	 * Optional pre-fetched value (e.g. from a server component) used as the initial
 	 * state. The component still subscribes to Firestore for live updates.
@@ -330,6 +333,7 @@ function StudioVideoPlayer({
 }
 
 export default function StudioVideo({
+	videoKey = 'depilation',
 	initialVideo,
 	controlledVideo,
 	className,
@@ -357,18 +361,19 @@ export default function StudioVideo({
 		if (isControlled) return
 		const unsub = subscribeToStudioVideo(
 			(next) => setVideo(next),
-			() => setVideo(null)
+			() => setVideo(null),
+			videoKey
 		)
 		return unsub
-	}, [isControlled])
+	}, [isControlled, videoKey])
 
 	const effective = useMemo<StudioVideoDoc | null>(() => {
 		if (isControlled) return controlledVideo ?? null
 		// Doc absent (not seeded yet) OR subscription errored → fall back to the
 		// local default so the public site is never a dead placeholder.
-		if (video === null) return getDefaultStudioVideo()
+		if (video === null) return getDefaultStudioVideo(videoKey)
 		return video
-	}, [isControlled, controlledVideo, video])
+	}, [isControlled, controlledVideo, video, videoKey])
 
 	useEffect(() => {
 		setLoadError(false)

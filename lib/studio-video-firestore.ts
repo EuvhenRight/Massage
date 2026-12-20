@@ -1,9 +1,10 @@
 /**
- * Firestore-backed metadata for the "Our Studio" video shown on the public site.
+ * Firestore-backed metadata for the "Our Studio" videos shown on the public site.
+ * Each service page (depilation, massage) has its own video.
  *
  * Collection: `studioVideo`
- * Document:   `current`  (single source of truth — keeps the schema flat and
- *                         lets the public site read by a known doc id).
+ * Documents:  `current`  → depilation page (original doc id, kept for back-compat)
+ *             `massage`  → massage page
  *
  * Schema:
  *   {
@@ -27,10 +28,31 @@ import {
 import { db } from './firebase'
 
 export const STUDIO_VIDEO_COLLECTION = 'studioVideo'
-export const STUDIO_VIDEO_DOC_ID = 'current'
 
-export const DEFAULT_STUDIO_VIDEO_URL = '/video/studio.mp4'
+export type StudioVideoKey = 'depilation' | 'massage'
+
+export const STUDIO_VIDEO_KEYS: readonly StudioVideoKey[] = ['depilation', 'massage']
+
+const STUDIO_VIDEO_DOC_IDS: Record<StudioVideoKey, string> = {
+	depilation: 'current',
+	massage: 'massage',
+}
+
+const STUDIO_VIDEO_DEFAULT_URLS: Record<StudioVideoKey, string> = {
+	depilation: '/video/studio.mp4',
+	massage: '/video/studio_massage.mp4',
+}
+
+export const DEFAULT_STUDIO_VIDEO_URL = STUDIO_VIDEO_DEFAULT_URLS.depilation
 export const DEFAULT_STUDIO_VIDEO_TITLE = 'Our Studio'
+
+export function getStudioVideoDocId(key: StudioVideoKey = 'depilation'): string {
+	return STUDIO_VIDEO_DOC_IDS[key]
+}
+
+export function getDefaultStudioVideoUrl(key: StudioVideoKey = 'depilation'): string {
+	return STUDIO_VIDEO_DEFAULT_URLS[key]
+}
 
 export interface StudioVideoDoc {
 	title: string
@@ -47,8 +69,8 @@ export type StudioVideoInput = {
 	active: boolean
 }
 
-function studioVideoDocRef() {
-	return doc(db, STUDIO_VIDEO_COLLECTION, STUDIO_VIDEO_DOC_ID)
+function studioVideoDocRef(key: StudioVideoKey) {
+	return doc(db, STUDIO_VIDEO_COLLECTION, getStudioVideoDocId(key))
 }
 
 function normalize(data: Record<string, unknown> | undefined): StudioVideoDoc | null {
@@ -70,8 +92,10 @@ function normalize(data: Record<string, unknown> | undefined): StudioVideoDoc | 
 }
 
 /** One-shot read; returns null when the doc is missing or malformed. */
-export async function getStudioVideo(): Promise<StudioVideoDoc | null> {
-	const snap = await getDoc(studioVideoDocRef())
+export async function getStudioVideo(
+	key: StudioVideoKey = 'depilation'
+): Promise<StudioVideoDoc | null> {
+	const snap = await getDoc(studioVideoDocRef(key))
 	if (!snap.exists()) return null
 	return normalize(snap.data() as Record<string, unknown>)
 }
@@ -82,10 +106,11 @@ export async function getStudioVideo(): Promise<StudioVideoDoc | null> {
  */
 export function subscribeToStudioVideo(
 	next: (video: StudioVideoDoc | null) => void,
-	onError?: (err: Error) => void
+	onError?: (err: Error) => void,
+	key: StudioVideoKey = 'depilation'
 ): Unsubscribe {
 	return onSnapshot(
-		studioVideoDocRef(),
+		studioVideoDocRef(key),
 		(snap) => {
 			next(snap.exists() ? normalize(snap.data() as Record<string, unknown>) : null)
 		},
@@ -95,7 +120,10 @@ export function subscribeToStudioVideo(
 	)
 }
 
-export async function saveStudioVideo(input: StudioVideoInput): Promise<void> {
+export async function saveStudioVideo(
+	input: StudioVideoInput,
+	key: StudioVideoKey = 'depilation'
+): Promise<void> {
 	const title = input.title.trim() || DEFAULT_STUDIO_VIDEO_TITLE
 	const videoUrl = input.videoUrl.trim()
 	if (!videoUrl) {
@@ -103,7 +131,7 @@ export async function saveStudioVideo(input: StudioVideoInput): Promise<void> {
 	}
 	const poster = (input.posterUrl ?? '').trim()
 	await setDoc(
-		studioVideoDocRef(),
+		studioVideoDocRef(key),
 		{
 			title,
 			videoUrl,
@@ -116,10 +144,10 @@ export async function saveStudioVideo(input: StudioVideoInput): Promise<void> {
 }
 
 /** Used by the public component as a hard fallback when Firestore is empty. */
-export function getDefaultStudioVideo(): StudioVideoDoc {
+export function getDefaultStudioVideo(key: StudioVideoKey = 'depilation'): StudioVideoDoc {
 	return {
 		title: DEFAULT_STUDIO_VIDEO_TITLE,
-		videoUrl: DEFAULT_STUDIO_VIDEO_URL,
+		videoUrl: getDefaultStudioVideoUrl(key),
 		posterUrl: null,
 		active: true,
 		updatedAt: null,

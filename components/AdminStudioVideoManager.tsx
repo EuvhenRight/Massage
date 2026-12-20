@@ -6,10 +6,11 @@ import { Input } from '@/components/ui/input'
 import { storage } from '@/lib/firebase'
 import {
 	DEFAULT_STUDIO_VIDEO_TITLE,
-	DEFAULT_STUDIO_VIDEO_URL,
+	getDefaultStudioVideoUrl,
 	getStudioVideo,
 	saveStudioVideo,
 	type StudioVideoDoc,
+	type StudioVideoKey,
 } from '@/lib/studio-video-firestore'
 import { Loader2, RefreshCw, Save, Upload } from 'lucide-react'
 import { getDownloadURL, ref as storageRef, uploadBytesResumable } from 'firebase/storage'
@@ -25,26 +26,34 @@ type FormState = {
 	active: boolean
 }
 
-const EMPTY_FORM: FormState = {
-	title: DEFAULT_STUDIO_VIDEO_TITLE,
-	videoUrl: DEFAULT_STUDIO_VIDEO_URL,
-	posterUrl: '',
-	active: true,
+function emptyForm(videoKey: StudioVideoKey): FormState {
+	return {
+		title: DEFAULT_STUDIO_VIDEO_TITLE,
+		videoUrl: getDefaultStudioVideoUrl(videoKey),
+		posterUrl: '',
+		active: true,
+	}
 }
 
-function fromDoc(doc: StudioVideoDoc | null): FormState {
-	if (!doc) return EMPTY_FORM
+function fromDoc(doc: StudioVideoDoc | null, videoKey: StudioVideoKey): FormState {
+	if (!doc) return emptyForm(videoKey)
 	return {
 		title: doc.title || DEFAULT_STUDIO_VIDEO_TITLE,
-		videoUrl: doc.videoUrl || DEFAULT_STUDIO_VIDEO_URL,
+		videoUrl: doc.videoUrl || getDefaultStudioVideoUrl(videoKey),
 		posterUrl: doc.posterUrl ?? '',
 		active: doc.active,
 	}
 }
 
-export default function AdminStudioVideoManager() {
-	const [form, setForm] = useState<FormState>(EMPTY_FORM)
-	const [serverForm, setServerForm] = useState<FormState>(EMPTY_FORM)
+type Props = {
+	/** Which page's video this manager edits. */
+	videoKey?: StudioVideoKey
+}
+
+export default function AdminStudioVideoManager({ videoKey = 'depilation' }: Props) {
+	const defaultVideoUrl = getDefaultStudioVideoUrl(videoKey)
+	const [form, setForm] = useState<FormState>(() => emptyForm(videoKey))
+	const [serverForm, setServerForm] = useState<FormState>(() => emptyForm(videoKey))
 	const [loading, setLoading] = useState(true)
 	const [saving, setSaving] = useState(false)
 	const [uploading, setUploading] = useState(false)
@@ -55,9 +64,9 @@ export default function AdminStudioVideoManager() {
 		let cancelled = false
 		;(async () => {
 			try {
-				const doc = await getStudioVideo()
+				const doc = await getStudioVideo(videoKey)
 				if (cancelled) return
-				const next = fromDoc(doc)
+				const next = fromDoc(doc, videoKey)
 				setForm(next)
 				setServerForm(next)
 			} catch (err) {
@@ -70,7 +79,7 @@ export default function AdminStudioVideoManager() {
 		return () => {
 			cancelled = true
 		}
-	}, [])
+	}, [videoKey])
 
 	const dirty = useMemo(
 		() =>
@@ -84,12 +93,12 @@ export default function AdminStudioVideoManager() {
 	const previewDoc = useMemo<StudioVideoDoc>(
 		() => ({
 			title: form.title.trim() || DEFAULT_STUDIO_VIDEO_TITLE,
-			videoUrl: form.videoUrl.trim() || DEFAULT_STUDIO_VIDEO_URL,
+			videoUrl: form.videoUrl.trim() || defaultVideoUrl,
 			posterUrl: form.posterUrl.trim() || null,
 			active: form.active,
 			updatedAt: null,
 		}),
-		[form]
+		[form, defaultVideoUrl]
 	)
 
 	async function onUpload(file: File) {
@@ -105,7 +114,7 @@ export default function AdminStudioVideoManager() {
 		setUploadProgress(0)
 		try {
 			const safeName = file.name.replace(/[^\w.-]+/g, '_')
-			const path = `studio-video/${Date.now()}-${safeName}`
+			const path = `studio-video/${videoKey}/${Date.now()}-${safeName}`
 			const task = uploadBytesResumable(storageRef(storage, path), file, {
 				contentType: file.type,
 			})
@@ -141,12 +150,15 @@ export default function AdminStudioVideoManager() {
 		}
 		setSaving(true)
 		try {
-			await saveStudioVideo({
-				title: form.title,
-				videoUrl: form.videoUrl,
-				posterUrl: form.posterUrl || null,
-				active: form.active,
-			})
+			await saveStudioVideo(
+				{
+					title: form.title,
+					videoUrl: form.videoUrl,
+					posterUrl: form.posterUrl || null,
+					active: form.active,
+				},
+				videoKey
+			)
 			setServerForm(form)
 			toast.success('Studio video saved')
 		} catch (err) {
@@ -198,10 +210,10 @@ export default function AdminStudioVideoManager() {
 						onChange={(event) =>
 							setForm((prev) => ({ ...prev, videoUrl: event.target.value }))
 						}
-						placeholder={DEFAULT_STUDIO_VIDEO_URL}
+						placeholder={defaultVideoUrl}
 					/>
 					<p className='text-xs text-icyWhite/50'>
-						Public path (e.g. <code>/video/studio.mp4</code>) or a full URL.
+						Public path (e.g. <code>{defaultVideoUrl}</code>) or a full URL.
 					</p>
 				</div>
 

@@ -6,6 +6,7 @@ import Marquee from '@/components/Marquee'
 import MassageServiceSections from '@/components/MassageServiceSections'
 import Navbar from '@/components/Navbar'
 import SectionDivider from '@/components/SectionDivider'
+import StudioVideo from '@/components/StudioVideo'
 import {
 	Accordion,
 	AccordionContent,
@@ -593,15 +594,15 @@ export default function MassagePage() {
 								className='shrink-0 w-[320px] sm:w-[360px] snap-center rounded-2xl overflow-hidden glass-card group'
 							>
 								<div className='relative aspect-[3/4] overflow-hidden'>
-									<Image
-										src='https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80'
-										alt={t('team.workspace.title')}
-										fill
-										className='object-cover group-hover:scale-105 transition-transform duration-700'
-										sizes='360px'
+									<StudioVideo
+										videoKey='massage'
+										lightbox
+										hideWatchLabel
+										containerClassName='absolute inset-0 rounded-none border-0'
+										fallbackLabel={t('team.workspace.title')}
+										fallbackPoster='https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=800&q=80'
 									/>
-									<div className='absolute inset-0 bg-gradient-to-t from-nearBlack via-nearBlack/20 to-transparent' />
-									<div className='absolute bottom-0 left-0 right-0 p-6'>
+									<div className='pointer-events-none absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-nearBlack via-nearBlack/20 to-transparent'>
 										<h3 className='font-serif text-xl text-icyWhite'>
 											{t('team.workspace.title')}
 										</h3>

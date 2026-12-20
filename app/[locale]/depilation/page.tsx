@@ -766,6 +766,7 @@ export default function DepilationPage() {
 							>
 								<div className='relative aspect-[3/4] overflow-hidden'>
 									<StudioVideo
+										videoKey='depilation'
 										lightbox
 										hideWatchLabel
 										containerClassName='absolute inset-0 rounded-none border-0'
